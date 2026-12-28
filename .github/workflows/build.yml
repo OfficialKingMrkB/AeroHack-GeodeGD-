@@ -1,0 +1,14 @@
+name: Build AeroHack (Multi-Platform)
+
+on: [push]
+
+jobs:
+  build:
+    uses: geode-sdk/build-geode/.github/workflows/build.yml@v1
+    with:
+      platforms: |
+        win
+        android64
+        android32
+        mac
+        ios
