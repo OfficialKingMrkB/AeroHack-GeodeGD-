@@ -1,14 +1,40 @@
-name: Build AeroHack (Multi-Platform)
+name: Build AeroHack
 
 on: [push]
 
 jobs:
   build:
-    uses: geode-sdk/build-geode/.github/workflows/build.yml@v1
-    with:
-      platforms: |
-        win
-        android64
-        android32
-        mac
-        ios
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: win
+            os: windows-latest
+          - platform: android64
+            os: ubuntu-latest
+          - platform: android32
+            os: ubuntu-latest
+          - platform: mac
+            os: macos-latest
+          - platform: ios
+            os: macos-latest
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Geode SDK
+        uses: geode-sdk/setup-geode@v1
+        with:
+          sdk: v5.0.0
+          ndk: r27b
+          target: ${{ matrix.platform }}
+
+      - name: Build Mod
+        run: geode build -p ${{ matrix.platform }}
+
+      - name: Upload Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: AeroHack-${{ matrix.platform }}-2.2081
+          path: build/*.geode
