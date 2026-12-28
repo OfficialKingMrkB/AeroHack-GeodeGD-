@@ -14,12 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Geode
-        uses: geode-sdk/setup-geode@v2
+      - name: Setup Geode SDK
+        uses: geode-sdk/build-geode-mod@main
         with:
-          sdk: v5.0.0
-          ndk: r27b
-          target: android64
+          target: Android64
+          setup-only: true
 
       - name: Build Mod
         run: geode build -p android64
