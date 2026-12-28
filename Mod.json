@@ -1,13 +1,16 @@
 {
 "geode": "v5.0.0",
 "gd": {
-"android": "2.2081"
+"win": "2.2081",
+"android": "2.2081",
+"mac": "2.2081",
+"ios": "2.2081"
 },
 "id": "kingmrkplays.aerohack",
 "name": "AeroHack",
 "version": "v1.0.0",
 "developer": "kingmrkplays",
-"description": "A free, lightweight Mega Hack-style mod menu for Geometry Dash 2.2081 on Android, featuring Noclip, Speedhack, Practice Music Sync, and Safe Mode.",
+"description": "A free, lightweight Mega Hack-style mod menu for Geometry Dash 2.2081 across Android, Windows, macOS, and iOS, featuring Noclip, Speedhack, Practice Music Sync, and Safe Mode.",
 "settings": {
 "noclip": {
 "name": "Noclip",
