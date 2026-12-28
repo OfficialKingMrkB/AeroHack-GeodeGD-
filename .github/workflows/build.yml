@@ -14,14 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build the mod
-        uses: geode-sdk/build-geode-mod@main
-        id: build
+      - name: Setup Geode
+        uses: geode-sdk/setup-geode@v2
         with:
-          target: Android64
+          sdk: v5.0.0
+          ndk: r27b
+          target: android64
 
-      - name: Upload artifact
+      - name: Build Mod
+        run: geode build -p android64
+
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: AeroHack-Android64
-          path: ${{ steps.build.outputs.build-output }}
+          path: build/*.geode
